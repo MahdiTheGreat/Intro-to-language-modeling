@@ -11,7 +11,6 @@ An explainable **Retrieval-Augmented Generation (RAG)** system for equity sentim
 ---
 
 ## Resources & Media
-- **Project Specification:** [`Independent_Project_Spec.pdf`](Independent_Project_Spec.pdf)
 - **Technical Report:** [`Stock_Sentiment_Analysis_with_RAG.pdf`](Stock_Sentiment_Analysis_with_RAG.pdf)
 - **Presentation & Code Walkthrough Video:** [`Sentiment-Analysis-for-Stock-Prediction.mp4`](Sentiment-Analysis-for-Stock-Prediction.mp4)
 - **Primary Unified Notebook:** [`stock_market_analysis.ipynb`](stock_market_analysis.ipynb)

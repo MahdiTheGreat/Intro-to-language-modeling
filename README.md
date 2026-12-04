@@ -1,25 +1,26 @@
-# Natural Language Processing, Language Modeling & RAG Systems (DAT450 / DIT249)
+# Language Modeling, Transformer Fine-Tuning & RAG Systems
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Transformers-FFD21E.svg)](https://huggingface.co/)
 [![LangChain](https://img.shields.io/badge/RAG-LangChain%20%7C%20ChromaDB-1C3C3C.svg)](https://www.langchain.com/)
 
-A structured, end-to-end collection of **Natural Language Processing (NLP)**, **Neural Language Modeling**, **Probabilistic Topic Modeling**, **Parameter-Efficient Fine-Tuning (LoRA)**, and **Retrieval-Augmented Generation (RAG)** systems developed for the **DAT450 / DIT249: Natural Language Processing** curriculum.
+A collection of **Natural Language Processing (NLP)**, **Neural Language Modeling**, **Probabilistic Topic Modeling**, **Parameter-Efficient Fine-Tuning (LoRA)**, and **Retrieval-Augmented Generation (RAG)** projects implemented in PyTorch, Hugging Face Transformers, and LangChain.
+
+The repository spans foundational language architectures built from scratch—feedforward neural LMs, recurrent text generators, Collapsed Gibbs Sampling LDA, and custom low-rank attention adapters—culminating in two domain-specific RAG pipelines for **Financial Equity Sentiment Analysis** and **Biomedical Question Answering**.
 
 ---
 
 ## Table of Contents
 - [Repository Architecture](#repository-architecture)
-- [Capstone Project: Stock Sentiment Analysis with RAG](#capstone-project-stock-sentiment-analysis-with-rag)
-- [Programming Assignments & Technical Reports](#programming-assignments--technical-reports)
-  - [Assignment 1: Neural Language Modeling & Word Embeddings](#assignment-1-neural-language-modeling--word-embeddings)
-  - [Assignment 2: Recurrent Language Modeling & Text Generation](#assignment-2-recurrent-language-modeling--text-generation)
-  - [Assignment 3: Topic Modeling with LDA & Collapsed Gibbs Sampling](#assignment-3-topic-modeling-with-lda--collapsed-gibbs-sampling)
-  - [Assignment 4: Transformer Fine-Tuning & Custom LoRA Implementation](#assignment-4-transformer-fine-tuning--custom-lora-implementation)
-  - [Assignment 5: Biomedical Retrieval-Augmented Generation (PubMedQA)](#assignment-5-biomedical-retrieval-augmented-generation-pubmedqa)
-  - [Reference Specifications (2025 Curriculum)](#reference-specifications-2025-curriculum)
-- [Interactive Lecture & Lab Demos](#interactive-lecture--lab-demos)
+- [Featured Project: Stock Sentiment Analysis with RAG](#featured-project-stock-sentiment-analysis-with-rag)
+- [NLP & Language Modeling Projects](#nlp--language-modeling-projects)
+  - [1. Biomedical Retrieval-Augmented Generation (PubMedQA)](#1-biomedical-retrieval-augmented-generation-pubmedqa)
+  - [2. DistilBERT Fine-Tuning & Custom LoRA Implementation](#2-distilbert-fine-tuning--custom-lora-implementation)
+  - [3. LDA Topic Modeling with Collapsed Gibbs Sampling](#3-lda-topic-modeling-with-collapsed-gibbs-sampling)
+  - [4. Recurrent Neural Language Modeling & Text Generation](#4-recurrent-neural-language-modeling--text-generation)
+  - [5. Feedforward Neural Language Modeling & Word Embeddings](#5-feedforward-neural-language-modeling--word-embeddings)
+- [Interactive Prototypes & Demos](#interactive-prototypes--demos)
 - [Getting Started](#getting-started)
 
 ---
@@ -30,36 +31,30 @@ A structured, end-to-end collection of **Natural Language Processing (NLP)**, **
 Intro-to-language-modeling/
 ├── README.md
 ├── .gitignore
-├── stock_analysis/                                        # Capstone: Financial Sentiment Analysis with RAG
-│   ├── README.md                                          # Detailed documentation & benchmarks
-│   ├── Independent_Project_Spec.pdf                       # Official project specification
-│   ├── Stock_Sentiment_Analysis_with_RAG.pdf              # Final ACL-format research paper
-│   ├── Sentiment-Analysis-for-Stock-Prediction.mp4        # Video walkthrough & presentation
+├── stock_analysis/                                        # Flagship: Financial Sentiment Analysis with RAG
+│   ├── README.md                                          # Architecture, evaluation methodology & benchmarks
+│   ├── Stock_Sentiment_Analysis_with_RAG.pdf              # Technical research paper (ACL short-paper format)
+│   ├── Sentiment-Analysis-for-Stock-Prediction.mp4        # Video presentation & code walkthrough
 │   ├── assets/rag_pipeline.png                            # RAG pipeline architecture diagram
 │   ├── stock_market_analysis.ipynb                        # Unified FinBERT + ARIMA + Llama 3.2 pipeline
 │   ├── evaluation_notebook.ipynb                          # Batch evaluation across 20 stocks
 │   └── *.py                                               # Modular retrieval, prompting, inference & eval
-├── assignments/
-│   ├── assignment_1_intro_language_modeling/
-│   │   ├── Assignment_1_Spec.pdf                          # Assignment specification
-│   │   └── intro_to_language_modeling.ipynb               # Neural LM, vocabulary, embeddings & perplexity
-│   ├── assignment_2_rnn_language_modeling/
-│   │   └── assignment_2_rnn_lm.ipynb                      # RNN/LSTM sequence modeling & Top-k sampling
-│   ├── assignment_3_topic_modeling/
-│   │   ├── Assignment_3_IMRAD.pdf                         # IMRAD scientific report
-│   │   └── Assignment_3_lda_gibbs.ipynb                   # LDA via Collapsed Gibbs Sampling & UMass score
-│   ├── assignment_4_bert_lora_finetuning/
-│   │   └── Assignment_4_bert_lora.ipynb                   # DistilBERT full vs. head vs. custom LoRA on IMDb
-│   ├── assignment_5_pubmedqa_rag/
-│   │   ├── Assignment_4_2025_RAG_Spec.pdf                 # RAG assignment specification
-│   │   └── Retrieval_augmented_text_generation.ipynb      # LangChain + BioBERT + ChromaDB + Llama 3.2 1B
-│   └── course_specifications_2025/
-│       ├── Assignment_2_2025_Transformer_Spec.pdf         # OLMo 2 Transformer reimplementation spec
-│       └── Assignment_5_2025_SFT_LoRA_DPO_Spec.pdf        # SFT, LoRA & DPO preference tuning spec
+├── projects/
+│   ├── biomedical_rag_pubmedqa/
+│   │   └── retrieval_augmented_text_generation.ipynb      # LangChain + BioBERT + ChromaDB + Llama 3.2 1B
+│   ├── bert_lora_finetuning/
+│   │   └── bert_lora_finetuning.ipynb                     # DistilBERT full vs. head vs. custom LoRA on IMDb
+│   ├── lda_topic_modeling/
+│   │   ├── README.md                                      # Technical report, methodology & UMass benchmarks
+│   │   └── lda_topic_modeling.ipynb                       # LDA via Collapsed Gibbs Sampling & UMass score
+│   ├── rnn_language_modeling/
+│   │   └── rnn_language_modeling.ipynb                    # RNN/LSTM sequence modeling & Top-k sampling
+│   └── neural_language_modeling/
+│       └── intro_to_language_modeling.ipynb               # Neural LM, vocabulary, embeddings & perplexity
 ├── demos/
 │   ├── Comparing_fine_tuning_methods.ipynb                # BERT, GPT-2, attention maps & PEFT comparison
 │   ├── LoRA_demo.ipynb                                    # Minimal PyTorch LoRA layer walkthrough
-│   └── Session_4_demo.ipynb                               # PyTorch Embedding & LSTM introduction
+│   └── lstm_embedding_demo.ipynb                          # PyTorch nn.Embedding & nn.LSTM mechanics
 └── data/
     ├── lmdemo.zip                                         # Wikipedia text corpus (train/val/test)
     ├── full_vocab                                         # Precomputed corpus vocabulary
@@ -69,83 +64,30 @@ Intro-to-language-modeling/
 
 ---
 
-## Capstone Project: Stock Sentiment Analysis with RAG
+## Featured Project: Stock Sentiment Analysis with RAG
 
-Directory: [`stock_analysis/`](stock_analysis/) | Spec: [`Independent_Project_Spec.pdf`](stock_analysis/Independent_Project_Spec.pdf) | Paper: [`Stock_Sentiment_Analysis_with_RAG.pdf`](stock_analysis/Stock_Sentiment_Analysis_with_RAG.pdf) | Video: [`Sentiment-Analysis-for-Stock-Prediction.mp4`](stock_analysis/Sentiment-Analysis-for-Stock-Prediction.mp4)
+Directory: [`stock_analysis/`](stock_analysis/) | Paper: [`Stock_Sentiment_Analysis_with_RAG.pdf`](stock_analysis/Stock_Sentiment_Analysis_with_RAG.pdf) | Video: [`Sentiment-Analysis-for-Stock-Prediction.mp4`](stock_analysis/Sentiment-Analysis-for-Stock-Prediction.mp4)
 
-An explainable financial NLP and Retrieval-Augmented Generation pipeline built in accordance with ACL short-paper guidelines. Given an equity ticker, the system gathers live news, company financials, technical indicators, and statistical forecasts to classify stock sentiment into 5 tiers (`Strong Buy` through `Strong Sell`) with explicit natural language reasoning.
+An explainable financial NLP and Retrieval-Augmented Generation pipeline that synthesizes real-time financial news, company fundamentals, technical indicators, and statistical price forecasts to classify equity sentiment into five tiers (`Strong Buy` through `Strong Sell`) alongside detailed natural language justifications.
 
 ![Stock Sentiment RAG Pipeline](stock_analysis/assets/rag_pipeline.png)
 
-- **Specialized Model Delegation:** **FinBERT** (`yiyanghkust/finbert-tone`) scores Alpha Vantage news articles weighted by relevance, preventing prompt saturation before **Meta Llama 3.2 3B Instruct** synthesizes the final verdict.
-- **Quantitative-to-Qualitative Summarization:** Yahoo Finance metrics (`marketCap`, trailing `P/E`, `dividendYield`, `beta`), `MACD` crossover trends, sub-period linear regression slopes, and `auto_arima` forecasts are converted into thresholded linguistic summaries.
-- **Empirical Evaluation:** Benchmarked across **20 Blue-Chip and Growth stocks** against Wall Street analyst consensus distributions using 3-trial majority voting, achieving **40.0% accuracy** on both groups (outperforming the 25.0% uniform random baseline).
+- **Specialized Model Delegation:** **FinBERT** (`yiyanghkust/finbert-tone`) scores Alpha Vantage news articles weighted by relevance, avoiding context saturation before **Meta Llama 3.2 3B Instruct** synthesizes the final investment thesis.
+- **Quantitative-to-Qualitative Summarization:** Yahoo Finance metrics (`marketCap`, trailing `P/E`, `dividendYield`, `beta`), `MACD` crossover trends, sub-period linear regression slopes, and `auto_arima` forecasts are converted into thresholded natural language context.
+- **Consensus Evaluation:** Benchmarked across **20 Blue-Chip and Growth equities** against Wall Street analyst consensus distributions using 3-trial majority voting, achieving **40.0% accuracy** on both categories (outperforming the 25.0% uniform random baseline).
 
-For full module breakdown, evaluation formulas, and setup commands, see [`stock_analysis/README.md`](stock_analysis/README.md).
-
----
-
-## Programming Assignments & Technical Reports
-
-### Assignment 1: Neural Language Modeling & Word Embeddings
-Directory: [`assignments/assignment_1_intro_language_modeling/`](assignments/assignment_1_intro_language_modeling/) | Spec: [`Assignment_1_Spec.pdf`](assignments/assignment_1_intro_language_modeling/Assignment_1_Spec.pdf)
-
-Implements end-to-end statistical text preprocessing, vocabulary engineering, and a window-based neural language model from scratch over Wikipedia text (`data/lmdemo.zip`):
-- **Text Processing & Vocabulary (`VocabularyBuilder`):** Sentence tokenization with `spaCy`, special tokens (`BEGINNING`, `END`, `UNKNOWN`), frequency thresholding, and bi-directional token-to-ID indexing.
-- **Neural Architecture & Training (`SimpleANN`, `TrainingDataPreparer`):** Context-window sequence batching with PyTorch `DataLoader` and validation checkpointing via `EarlyStopping`.
-- **Evaluation & Representation Analysis:** Quantitative evaluation using **Perplexity** alongside qualitative **nearest-neighbor word embedding queries** and **TruncatedSVD / PCA** embedding projections.
+For module documentation, consensus math, and usage instructions, see [`stock_analysis/README.md`](stock_analysis/README.md).
 
 ---
 
-### Assignment 2: Recurrent Language Modeling & Text Generation
-Directory: [`assignments/assignment_2_rnn_language_modeling/`](assignments/assignment_2_rnn_language_modeling/)
+## NLP & Language Modeling Projects
 
-Extends language modeling from fixed-context windows to sequential recurrent architectures capable of autoregressive text generation:
-- **Sequential Modeling:** Compares stacked recurrent architectures with sequence padding (`PAD`) and shifted next-token cross-entropy training across 147,059 training paragraphs and 17,874 validation paragraphs.
-- **Convergence & Perplexity:** Validation perplexity dropped from **136.54** (Epoch 1) to **71.89** at the best checkpoint (Epoch 8 via `EarlyStopping`), drastically outperforming the fixed-window feedforward baseline (~15,902 perplexity).
-- **Autoregressive Decoding (`random_sampling`):** Implements temperature scaling and **Top-k filtering** while masking `UNKNOWN` and `PAD` logits for fluent multi-sentence generation.
+### 1. Biomedical Retrieval-Augmented Generation (PubMedQA)
+Notebook: [`projects/biomedical_rag_pubmedqa/retrieval_augmented_text_generation.ipynb`](projects/biomedical_rag_pubmedqa/retrieval_augmented_text_generation.ipynb)
 
----
-
-### Assignment 3: Topic Modeling with LDA & Collapsed Gibbs Sampling
-Directory: [`assignments/assignment_3_topic_modeling/`](assignments/assignment_3_topic_modeling/) | IMRAD Paper: [`Assignment_3_IMRAD.pdf`](assignments/assignment_3_topic_modeling/Assignment_3_IMRAD.pdf)
-
-Implements **Latent Dirichlet Allocation (LDA)** from scratch without external topic-modeling libraries on an 80% split of the *20 Newsgroups* dataset:
-- **Inference Algorithm:** Collapsed Gibbs sampling (`lda_gibbs_sampling`) maintaining document-topic ($n_{d,k}$), topic-word ($n_{k,w}$), and topic total ($n_k$) count matrices over 150 iterations.
-- **Topic Coherence Benchmark (UMass Score):**
-
-| Topic Count ($K$) | Dirichlet Priors ($\alpha = \beta$) | Average UMass Score |
-| :---: | :---: | :---: |
-| $K = 5$ | $0.1$ | `-37.5995` |
-| $K = 5$ | $0.01$ | `-37.8211` |
-| $K = 10$ | $0.1$ | `-33.0151` |
-| **$K = 10$** | **$0.01$** | **`-32.5916`** |
-
-- **Key Analysis:** Discovered semantically coherent topics (e.g., religion/philosophy, cryptography/PGP, motorcycles, NASA/space, hockey/NHL) and analyzed in the accompanying IMRAD paper why document-level co-occurrence sparsity affects UMass coherence on short forum posts.
-
----
-
-### Assignment 4: Transformer Fine-Tuning & Custom LoRA Implementation
-Directory: [`assignments/assignment_4_bert_lora_finetuning/`](assignments/assignment_4_bert_lora_finetuning/)
-
-Benchmarks three adaptation paradigms for **DistilBERT** (`distilbert-base-uncased`) binary sentiment classification on the **IMDb movie review** dataset:
-- **Custom Low-Rank Adaptation (`LinearBlockWithLoRA`):** Built from scratch in PyTorch by wrapping query and value attention linear projections (`q_lin`, `v_lin`) with frozen pretrained weight matrices $W$ and trainable low-rank adapters $B \cdot A$ (rank $r = 8$, $\alpha = 0.01$).
-- **Empirical Trade-Offs (Parameter Efficiency vs. Validation Accuracy):**
-
-| Fine-Tuning Strategy | Trainable Parameters | % of Base Model | Validation Accuracy |
-| :--- | :---: | :---: | :--- |
-| **Full Fine-Tuning** | `66,955,010` | `100.0%` | **89.6%** peak (Epoch 9) |
-| **Classification Head Only** | `592,130` | `0.88%` | **84.2%** peak (Epoch 8–9) |
-| **Custom LoRA ($r = 8$)** | **`147,456`** | **`0.22%`** | **83.4%** after Epoch 1 alone |
-
----
-
-### Assignment 5: Biomedical Retrieval-Augmented Generation (PubMedQA)
-Directory: [`assignments/assignment_5_pubmedqa_rag/`](assignments/assignment_5_pubmedqa_rag/) | Spec: [`Assignment_4_2025_RAG_Spec.pdf`](assignments/assignment_5_pubmedqa_rag/Assignment_4_2025_RAG_Spec.pdf)
-
-Builds and iteratively optimizes a LangChain RAG pipeline answering yes/no biomedical research questions across **890 PubMedQA** (`ori_pqal.json`) documents:
+Constructs and benchmarks an end-to-end LangChain RAG pipeline answering yes/no biomedical research questions across **890 PubMedQA** (`ori_pqal.json`) documents:
 - **Pipeline Stack:** Biomedical embeddings (`dmis-lab/biobert-base-cased-v1.1`), **ChromaDB** vector store, and `meta-llama/Llama-3.2-1B-Instruct` orchestrated via LangChain LCEL.
-- **Ablation & Optimization Results (F1 Score):**
+- **Retrieval & Prompt Optimization (F1 Score):**
 
 | Pipeline Configuration | Retrieval / Prompting Strategy | F1 Score |
 | :--- | :--- | :---: |
@@ -157,18 +99,53 @@ Builds and iteratively optimizes a LangChain RAG pipeline answering yes/no biome
 
 ---
 
-### Reference Specifications (2025 Curriculum)
-Directory: [`assignments/course_specifications_2025/`](assignments/course_specifications_2025/)
-- [`Assignment_2_2025_Transformer_Spec.pdf`](assignments/course_specifications_2025/Assignment_2_2025_Transformer_Spec.pdf) — Reimplementing the OLMo 2 Transformer architecture (RoPE, SwiGLU MLP, Multi-Head Attention) for text generation.
-- [`Assignment_5_2025_SFT_LoRA_DPO_Spec.pdf`](assignments/course_specifications_2025/Assignment_5_2025_SFT_LoRA_DPO_Spec.pdf) — Instruction tuning and alignment comparing Pretrained OLMo-2-0425-1B, Full SFT, LoRA SFT, and **Direct Preference Optimization (DPO)** on `alpaca-cleaned`.
+### 2. DistilBERT Fine-Tuning & Custom LoRA Implementation
+Notebook: [`projects/bert_lora_finetuning/bert_lora_finetuning.ipynb`](projects/bert_lora_finetuning/bert_lora_finetuning.ipynb)
+
+Evaluates adaptation trade-offs for **DistilBERT** (`distilbert-base-uncased`) binary sentiment classification on the **IMDb movie review** dataset:
+- **Custom Low-Rank Adaptation (`LinearBlockWithLoRA`):** Built from scratch in PyTorch by wrapping query and value attention projections (`q_lin`, `v_lin`) with frozen pretrained weights $W$ and trainable low-rank matrices $B \cdot A$ ($r = 8$, $\alpha = 0.01$).
+- **Parameter Efficiency vs. Validation Accuracy:**
+
+| Fine-Tuning Strategy | Trainable Parameters | % of Base Model | Validation Accuracy |
+| :--- | :---: | :---: | :--- |
+| **Full Fine-Tuning** | `66,955,010` | `100.0%` | **89.6%** peak (Epoch 9) |
+| **Classification Head Only** | `592,130` | `0.88%` | **84.2%** peak (Epoch 8–9) |
+| **Custom LoRA ($r = 8$)** | **`147,456`** | **`0.22%`** | **83.4%** after Epoch 1 |
 
 ---
 
-## Interactive Lecture & Lab Demos
+### 3. LDA Topic Modeling with Collapsed Gibbs Sampling
+Directory: [`projects/lda_topic_modeling/`](projects/lda_topic_modeling/) | Report: [`projects/lda_topic_modeling/README.md`](projects/lda_topic_modeling/README.md) | Notebook: [`lda_topic_modeling.ipynb`](projects/lda_topic_modeling/lda_topic_modeling.ipynb)
+
+Implements **Latent Dirichlet Allocation (LDA)** from scratch via **Collapsed Gibbs Sampling** (`lda_gibbs_sampling`) over an 80% split of the *20 Newsgroups* dataset:
+- Sweeps topic counts $K \in \{5, 10\}$ and symmetric Dirichlet priors $\alpha = \beta \in \{0.1, 0.01\}$ over 150 sampling iterations.
+- Achieves best intrinsic **UMass Topic Coherence** of **`-32.5916`** at $K = 10, \alpha = \beta = 0.01$, extracting clean semantic clusters across religion, cryptography/PGP, motorcycles, Middle East geopolitics, NHL hockey, aerospace, and X11 graphics.
+
+---
+
+### 4. Recurrent Neural Language Modeling & Text Generation
+Notebook: [`projects/rnn_language_modeling/rnn_language_modeling.ipynb`](projects/rnn_language_modeling/rnn_language_modeling.ipynb)
+
+Upgrades next-token prediction from fixed context windows to sequential recurrent modeling across 147,059 training paragraphs and 17,874 validation paragraphs (`data/lmdemo.zip`):
+- **Training & Convergence:** Employs padded sequence batching and shifted cross-entropy loss with `EarlyStopping`, lowering validation **Perplexity** from **136.54** (Epoch 1) to **71.89** at the best checkpoint (Epoch 8).
+- **Autoregressive Decoding (`random_sampling`):** Implements temperature scaling and **Top-k filtering** while masking `UNKNOWN` and `PAD` token logits for multi-sentence text generation.
+
+---
+
+### 5. Feedforward Neural Language Modeling & Word Embeddings
+Notebook: [`projects/neural_language_modeling/intro_to_language_modeling.ipynb`](projects/neural_language_modeling/intro_to_language_modeling.ipynb)
+
+Establishes the end-to-end NLP preprocessing and neural modeling foundation:
+- **Vocabulary & Tokenization (`VocabularyBuilder`):** Implements `spaCy` tokenization, special boundary tokens (`BEGINNING`, `END`, `UNKNOWN`), frequency pruning, and sliding-window sequence generation (`TrainingDataPreparer`).
+- **Representation Analysis:** Trains a dense feedforward network (`SimpleANN`) evaluated via validation perplexity (`15,902.16`), inspecting learned embedding spaces with cosine **nearest-neighbor search** and **TruncatedSVD / PCA** projections.
+
+---
+
+## Interactive Prototypes & Demos
 Directory: [`demos/`](demos/)
 - [`Comparing_fine_tuning_methods.ipynb`](demos/Comparing_fine_tuning_methods.ipynb) — BERT tokenization, masked language modeling, GPT-2 next-word probabilities, attention heatmap visualization (`plot_attention`), and BERT document classification benchmarks.
-- [`LoRA_demo.ipynb`](demos/LoRA_demo.ipynb) — Focused standalone PyTorch walkthrough of `LinearBlockWithLoRA` vs. standard linear fine-tuning.
-- [`Session_4_demo.ipynb`](demos/Session_4_demo.ipynb) — Interactive PyTorch `nn.Embedding` and `nn.LSTM` mechanics.
+- [`LoRA_demo.ipynb`](demos/LoRA_demo.ipynb) — Minimal standalone PyTorch walkthrough of `LinearBlockWithLoRA` vs. standard linear fine-tuning.
+- [`lstm_embedding_demo.ipynb`](demos/lstm_embedding_demo.ipynb) — Interactive PyTorch `nn.Embedding` and `nn.LSTM` mechanics.
 
 ---
 
