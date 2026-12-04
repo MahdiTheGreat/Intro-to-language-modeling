@@ -11,6 +11,7 @@ An explainable **Retrieval-Augmented Generation (RAG)** system for equity sentim
 ---
 
 ## Resources & Media
+- **Project Specification:** [`Independent_Project_Spec.pdf`](Independent_Project_Spec.pdf)
 - **Technical Report:** [`Stock_Sentiment_Analysis_with_RAG.pdf`](Stock_Sentiment_Analysis_with_RAG.pdf)
 - **Presentation & Code Walkthrough Video:** [`Sentiment-Analysis-for-Stock-Prediction.mp4`](Sentiment-Analysis-for-Stock-Prediction.mp4)
 - **Primary Unified Notebook:** [`stock_market_analysis.ipynb`](stock_market_analysis.ipynb)
@@ -85,7 +86,6 @@ Each stock is evaluated across **3 stochastic generation trials** using majority
 | [`evaluate.py`](evaluate.py) | Parses the LLM's earliest recommendation label via regex and validates alignment against Yahoo Finance analyst consensus (`evaluate`). |
 | [`stock_price_fetching.py`](stock_price_fetching.py) | Aligns news publication timestamps with granular historical price intervals (`1d`, `1h`, `1m`) to measure inter-article price changes. |
 | [`evaluation_notebook.ipynb`](evaluation_notebook.ipynb) | Interactive evaluation runner across the Blue-Chip and Growth stock baskets. |
-| [`Retrieval_augmented_text_generation_revised.ipynb`](Retrieval_augmented_text_generation_revised.ipynb) | Biomedical PubMedQA RAG system comparing BioBERT vector retrieval, MultiQuery, ParentDocument, and Few-Shot prompting. |
 
 ---
 
